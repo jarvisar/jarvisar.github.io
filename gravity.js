@@ -164,6 +164,9 @@
       if (element.matches('img')) return 'project-icon';
       return element.matches('.text') ? 'project-text' : 'project-host';
     }
+    if (element.closest('a.details')) return 'project-host';
+    if (element.matches('img')) return 'picture';
+    if (element.matches('.btn')) return 'button';
     if (element.matches('.brand')) return 'brand';
     if (element.matches('.header-btn')) return 'button';
     if (element.matches('h1')) return 'title';
@@ -198,10 +201,11 @@
     const gutter = root.style.scrollbarGutter;
     const originals = [...document.querySelectorAll('body > header, body > main, body > .site-note')]
       .map(element => ({ element, inert: element.inert }));
-    const sources = [...document.querySelectorAll('.brand, .header-btn, main h1, main h2, .row img, .row .text, .row .host, .site-note p')]
+    const sources = [...document.querySelectorAll('.brand, .header-btn, main h1, main h2, .row img, .row .text, .row .host, .details > span, .project-head > img, .shot img, .btn, .site-note p')]
       .filter(element => {
+        // On narrow screens the text of a details link is a clipped 1px box.
         const rect = element.getBoundingClientRect();
-        return rect.width > 0 && rect.height > 0;
+        return rect.width > 1 && rect.height > 1;
       })
       .map(element => ({ element, box: contentBox(element) }));
     const engine = Engine.create({ enableSleeping: true, positionIterations: 8, velocityIterations: 8 });
@@ -300,12 +304,17 @@
       const clone = element.cloneNode(true);
       clone.removeAttribute('id');
       clone.querySelectorAll('[id]').forEach(child => child.removeAttribute('id'));
-      const link = element.closest('a.row');
+      if (kind === 'picture') {
+        // Keep the crop and corners the picture has on the page.
+        const { borderRadius, objectPosition } = getComputedStyle(element);
+        Object.assign(clone.style, { borderRadius, objectPosition, aspectRatio: `${box.rect.width} / ${box.rect.height}` });
+      }
+      const link = element.closest('a.row, a.details');
       if (link) {
         const anchor = document.createElement('a');
         anchor.className = 'gravity-link';
         anchor.href = link.href;
-        anchor.setAttribute('aria-label', link.querySelector('.name').textContent);
+        anchor.setAttribute('aria-label', (link.querySelector('.name') ?? link).textContent);
         anchor.append(clone);
         content.append(anchor);
       } else {
