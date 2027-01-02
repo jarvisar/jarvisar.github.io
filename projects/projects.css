@@ -72,6 +72,7 @@ body {
 }
 
 .project-head p {
+  text-wrap: balance;
   margin: 2px 0 0;
   color: var(--text-2);
 }
@@ -155,6 +156,7 @@ figure {
 }
 
 figcaption {
+  text-wrap: pretty;
   margin-top: 6px;
   color: var(--text-2);
   font-size: 13px;
@@ -193,6 +195,7 @@ figcaption b {
 /* Text */
 
 .prose {
+  text-wrap: pretty;
   padding: 14px 20px 16px;
   font-size: 15px;
   line-height: 1.6;
@@ -360,6 +363,7 @@ figcaption b {
 }
 
 .viewer p {
+  text-wrap: balance;
   display: flex;
   justify-content: center;
   gap: 16px;
@@ -461,5 +465,40 @@ figcaption b {
 
   .info div {
     column-gap: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .controls :is(th, td) {
+    padding-inline: 6px;
+  }
+
+  .controls :is(th, td):last-child {
+    padding-right: 16px;
+  }
+
+  /* Put each action above its three input methods on small screens. */
+  .vr-controls tr {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 12px;
+    padding: 8px 16px;
+  }
+
+  .vr-controls thead th:first-child {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .vr-controls tbody th {
+    grid-column: 1 / -1;
+    margin-bottom: 4px;
+  }
+
+  .controls .vr-controls tr > :is(th, td) {
+    padding: 0;
   }
 }

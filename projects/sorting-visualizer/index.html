@@ -3,8 +3,8 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Sorting Algorithm Visualizer: All 24 Algorithms | Jarvizar</title>
-    <meta name="description" content="The 24 algorithms in the Sorting Algorithm Visualizer grouped by how they work, with screenshots and what the colors mean." />
+    <title>Sorting Algorithm Visualizer: How 24 Algorithms Work | Jarvizar</title>
+    <meta name="description" content="Compare 24 sorting algorithms, from bubble sort to radix sort. See how each one works and what the bar colors mean." />
     <meta name="author" content="Jarvizar" />
     <meta name="robots" content="max-image-preview:large" />
     <link rel="canonical" href="https://jarvisar.com/projects/sorting-visualizer/" />
@@ -16,8 +16,8 @@
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Jarvizar" />
-    <meta property="og:title" content="Sorting Algorithm Visualizer: All 24 Algorithms" />
-    <meta property="og:description" content="The 24 algorithms in the Sorting Algorithm Visualizer grouped by how they work, with screenshots and what the colors mean." />
+    <meta property="og:title" content="Sorting Algorithm Visualizer: How 24 Algorithms Work" />
+    <meta property="og:description" content="Compare 24 sorting algorithms, from bubble sort to radix sort. See how each one works and what the bar colors mean." />
     <meta property="og:url" content="https://jarvisar.com/projects/sorting-visualizer/" />
     <meta property="og:image" content="https://jarvisar.com/projects/sorting-visualizer/social.jpg" />
     <meta property="og:image:width" content="1200" />
@@ -33,8 +33,8 @@
             "@type": "WebPage",
             "@id": "https://jarvisar.com/projects/sorting-visualizer/",
             "url": "https://jarvisar.com/projects/sorting-visualizer/",
-            "name": "Sorting Algorithm Visualizer: All 24 Algorithms",
-            "description": "The 24 algorithms in the Sorting Algorithm Visualizer grouped by how they work, with screenshots and what the colors mean.",
+            "name": "Sorting Algorithm Visualizer: How 24 Algorithms Work",
+            "description": "Compare 24 sorting algorithms, from bubble sort to radix sort. See how each one works and what the bar colors mean.",
             "inLanguage": "en",
             "isPartOf": {
               "@type": "WebSite",
@@ -52,13 +52,13 @@
               "url": "https://jarvisar.com/projects/sorting-visualizer/merge-sort-visualization.webp",
               "width": 1600,
               "height": 900,
-              "caption": "Merge sort combining sorted runs."
+              "caption": "Merge sort combines groups of bars that are already in order."
             },
             "mainEntity": {
               "@type": "WebApplication",
               "name": "Sorting Algorithm Visualizer",
               "url": "https://sorting.jarvisar.com/",
-              "description": "Watch 24 sorting algorithms put bars in order.",
+              "description": "See how 24 algorithms sort bars by height.",
               "image": "https://jarvisar.com/projects/sorting-visualizer/social.jpg",
               "applicationCategory": "EducationalApplication",
               "operatingSystem": "Any",
@@ -109,7 +109,7 @@
   <body>
     <header>
       <div class="brand">
-        <button class="brand-mark" type="button" aria-label="Site icon: press 2 times for a surprise">
+        <button class="brand-mark" type="button" aria-label="Press twice to unlock gravity">
           <img src="/favicon.svg" width="20" height="20" alt="" />
         </button>
         <a class="brand-name" href="/">Jarvizar</a>
@@ -142,7 +142,7 @@
         <img src="icon.png" width="64" height="64" alt="" />
         <div>
           <h1>Sorting Algorithm Visualizer</h1>
-          <p>Watch 24 sorting algorithms put bars in order.</p>
+          <p>See how 24 algorithms sort bars by height.</p>
         </div>
         <div class="actions">
           <a class="btn btn-primary" href="https://sorting.jarvisar.com/">Open Visualizer</a>
@@ -151,49 +151,50 @@
       </div>
       <figure class="shot hero">
         <a href="merge-sort-visualization.webp"><img src="merge-sort-visualization.webp" srcset="merge-sort-visualization-640.webp 640w, merge-sort-visualization-1080.webp 1080w, merge-sort-visualization.webp 1600w" sizes="(max-width: 800px) calc(100vw - 32px), 712px" fetchpriority="high" width="1600" height="900" alt="Merge sort in progress, with sorted runs of bars on the left" /></a>
-        <figcaption>Merge sort combining sorted runs.</figcaption>
+        <figcaption>Merge sort combines groups of bars that are already in order.</figcaption>
       </figure>
 
       <h2>About</h2>
       <div class="prose">
-        <p>Each bar is a value, and its height is the size of the value. Pick an algorithm and select <b>Sort</b> to watch it work. Every bar that moves plays a tone based on its height. Sound starts muted.</p>
-        <p>The number of bars goes up to 512, and the delay between steps can be changed while sorting. Yellow bars are being compared, blue marks the key or pivot, and green bars are in their final place.</p>
+        <p>Choose an algorithm, set the number of bars (up to 512), and select <b>Sort</b>. Adjust <b>Delay</b> while the sort runs to slow it down or speed it up.</p>
+        <p>Taller bars represent larger values. Red bars are unsorted, yellow bars are being compared, and green bars are in their final positions. Blue marks the key or pivot.</p>
+        <p>Sound is off by default. Turn it on to hear a tone each time a bar moves. The pitch depends on the height of the bar.</p>
       </div>
 
       <h2>Screenshots</h2>
       <div class="gallery wide">
         <figure class="shot">
           <a href="quick-sort-visualization.webp"><img src="quick-sort-visualization.webp" srcset="quick-sort-visualization-640.webp 640w, quick-sort-visualization.webp 1600w" sizes="(max-width: 600px) 50vw, 230px" loading="lazy" decoding="async" width="1600" height="900" alt="Quick sort in progress, with the pivot in blue" /></a>
-          <figcaption>Quick sort, with the pivot in blue.</figcaption>
+          <figcaption>Quick sort highlights the pivot in blue.</figcaption>
         </figure>
         <figure class="shot">
           <a href="heap-sort-visualization.webp"><img src="heap-sort-visualization.webp" srcset="heap-sort-visualization-640.webp 640w, heap-sort-visualization.webp 1600w" sizes="(max-width: 600px) 50vw, 230px" loading="lazy" decoding="async" width="1600" height="900" alt="Heap sort in progress, with the largest values sorted on the right" /></a>
-          <figcaption>Heap sort, filling in from the right.</figcaption>
+          <figcaption>Heap sort places the tallest bars on the right first.</figcaption>
         </figure>
         <figure class="shot">
-          <a href="radix-sort-visualization.webp"><img src="radix-sort-visualization.webp" srcset="radix-sort-visualization-640.webp 640w, radix-sort-visualization.webp 1600w" sizes="(max-width: 600px) 50vw, 230px" loading="lazy" decoding="async" width="1600" height="900" alt="Radix sort in progress, with a smooth ramp of bars on the left" /></a>
-          <figcaption>Radix sort on its last pass.</figcaption>
+          <a href="radix-sort-visualization.webp"><img src="radix-sort-visualization.webp" srcset="radix-sort-visualization-640.webp 640w, radix-sort-visualization.webp 1600w" sizes="(max-width: 600px) 50vw, 230px" loading="lazy" decoding="async" width="1600" height="900" alt="Radix sort with bars in ascending order on the left" /></a>
+          <figcaption>The final pass of radix sort.</figcaption>
         </figure>
       </div>
 
       <h2>Algorithms</h2>
       <div class="prose">
-        <h3>Fast</h3>
-        <p>Merge sort, quick sort, dual-pivot quick sort, introsort, heap sort, and Tim sort. These take about n log n steps on typical data. Most programming languages use one of them, or a mix, for built-in sorting.</p>
-        <h3>Simple</h3>
-        <p>Bubble sort, cocktail shaker sort, odd-even sort, gnome sort, insertion sort, selection sort, cycle sort, and strand sort. They are easy to follow, but doubling the number of bars takes about four times as long.</p>
-        <h3>Gaps</h3>
-        <p>Comb sort, Shell sort, circle sort, and bitonic sort. These compare bars across a distance instead of only neighbors, so values move most of the way in fewer steps.</p>
-        <h3>Without Comparisons</h3>
-        <p>Counting sort and radix sort, starting from either the last digit (LSD) or the first (MSD). They count values or group them by digit instead of comparing bars.</p>
+        <h3>Fast Sorts</h3>
+        <p>Merge sort, quick sort, dual-pivot quick sort, introsort, heap sort, and Timsort typically take about <i>n</i> log <i>n</i> steps to sort <i>n</i> bars. Many programming languages use one of these algorithms or a combination of them for built-in sorting.</p>
+        <h3>Simple Sorts</h3>
+        <p>Bubble sort, cocktail shaker sort, odd-even sort, gnome sort, insertion sort, selection sort, cycle sort, and strand sort are easy to follow with a few bars. Doubling the number of bars can quadruple the work.</p>
+        <h3>Comparisons Across Gaps</h3>
+        <p>Comb sort, Shell sort, circle sort, and bitonic sort compare bars that can be far apart. A single swap can move a bar several places.</p>
+        <h3>Counting and Radix Sorts</h3>
+        <p>Counting sort records how often each value occurs. Radix sort groups values by one digit at a time, starting with the least significant digit (LSD) or the most significant digit (MSD). Neither method needs to compare two bars.</p>
         <h3>For Fun</h3>
-        <p>Pancake sort only flips stacks of bars. Stooge sort is slower than bubble sort. Bogo sort shuffles until the order happens to be right, so use very few bars.</p>
+        <p>Pancake sort reverses groups of bars, like flipping a stack of pancakes. Stooge sort takes even longer than bubble sort. Bogo sort shuffles the bars until they happen to be in order. Try it with just a few bars.</p>
       </div>
 
       <h2>Details</h2>
       <dl class="info">
         <div><dt>Price</dt><dd>Free</dd></div>
-        <div><dt>Runs on</dt><dd>Any current browser, and Android</dd></div>
+        <div><dt>Platforms</dt><dd>Modern browsers and Android</dd></div>
         <div><dt>Website</dt><dd><a href="https://sorting.jarvisar.com/">sorting.jarvisar.com</a></dd></div>
         <div><dt>Source</dt><dd><a href="https://github.com/jarvisar/sorting-algos">jarvisar/sorting-algos</a> on GitHub</dd></div>
       </dl>
@@ -205,7 +206,7 @@
             <img src="/icons/jarlang.png" width="40" height="40" alt="" loading="lazy" />
             <span class="text">
               <span class="name">JarLang</span>
-              <span class="desc">A small programming language with a native compiler.</span>
+              <span class="desc">Try a small programming language with a native compiler.</span>
             </span>
           </a>
         </li>
@@ -214,7 +215,7 @@
             <img src="/icons/geometric.png" width="40" height="40" alt="" loading="lazy" />
             <span class="text">
               <span class="name">SVGeometric</span>
-              <span class="desc">Generative line art for pen plotters.</span>
+              <span class="desc">Create line art for a pen plotter.</span>
             </span>
           </a>
         </li>
@@ -223,7 +224,7 @@
             <img src="/icons/orrery.png" width="40" height="40" alt="" loading="lazy" />
             <span class="text">
               <span class="name">Solar System Viewer</span>
-              <span class="desc">3D model of the solar system and thousands of exoplanet systems.</span>
+              <span class="desc">Explore our solar system and thousands of others in 3D.</span>
             </span>
           </a>
         </li>

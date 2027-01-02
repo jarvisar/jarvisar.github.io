@@ -87,10 +87,10 @@
       const [matter, sensors] = await Promise.all([loadPhysics(), sensorAccess]);
       playground = createPlayground(matter, sensors);
       playground.start();
-      announce('Gravity unlocked. Drag and throw the pieces, or use the arrow keys to change the direction of gravity. Tap a link to open it. Press Escape or Restore to return to the site.');
+      announce('Gravity unlocked. Drag and throw the pieces. Use the arrow keys to change the direction of gravity. Press Escape or select Restore to return to the page.');
     } catch (error) {
       playground?.restore(true);
-      announce('Gravity could not load. Please try the code or two taps again.');
+      announce('Gravity failed to load. Try entering the Konami Code again or tapping the site icon twice.');
       announcement.classList.add('gravity-error');
       console.error('Gravity playground:', error);
     } finally {
@@ -270,13 +270,13 @@
 
     function updateHint() {
       const touch = coarsePointer.matches;
-      const parts = ['Drag & fling', touch ? 'Tap empty space to blast' : 'Click empty space to blast'];
-      if (tilt) parts.push('Tilt to steer');
-      else if (!touch) parts.push('Arrow keys steer gravity');
-      if (!touch) parts.push('Space for Zero G');
-      if (sensors.motion && touch) parts.push('Shake to mix it up');
-      if (!touch) parts.push('Esc to restore');
-      hint.textContent = parts.join(' · ');
+      const parts = ['Drag and throw pieces', touch ? 'Tap empty space to scatter them' : 'Click empty space to scatter them'];
+      if (tilt) parts.push('Tilt to change direction');
+      else if (!touch) parts.push('Use the arrow keys to change direction');
+      if (!touch) parts.push('Press Space for Zero G');
+      if (sensors.motion && touch) parts.push('Shake the device to toss the pieces');
+      if (!touch) parts.push('Press Esc to restore the page');
+      hint.textContent = parts.join('. ') + '.';
     }
 
     function scaleFor(width, height) {
@@ -598,7 +598,7 @@
       if (firstReading) {
         updateHint();
         resize();
-        if (!zeroG) announce('Device tilt enabled. Tilt your device to steer gravity.');
+        if (!zeroG) announce('Tilt the device to change the direction of gravity.');
       }
       updateGravity(firstReading);
     }
@@ -639,8 +639,8 @@
         if (zeroG) Body.setVelocity(body, { x: (Math.random() - 0.5) * 5, y: -2 - Math.random() * 3 });
       });
       floatButton.setAttribute('aria-pressed', String(zeroG));
-      stage.querySelector('#gravity-title').textContent = zeroG ? 'Gravity optional' : 'Gravity unlocked';
-      announce(zeroG ? 'Zero gravity. The pieces are floating.' : 'Gravity restored. Watch your head.');
+      stage.querySelector('#gravity-title').textContent = zeroG ? 'Zero gravity' : 'Gravity unlocked';
+      announce(zeroG ? 'Gravity off. The pieces are floating.' : 'Gravity on.');
       wake();
     }
 
@@ -751,7 +751,7 @@
       playground = undefined;
       taps = 0;
       keys = [];
-      announce('Site restored. Everything is back where it belongs.');
+      announce('Page restored.');
     }
 
     function start() {

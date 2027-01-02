@@ -331,6 +331,7 @@ li + li {
 
 .desc {
   display: block;
+  text-wrap: balance;
   color: var(--text-2);
   font-size: 13px;
 }
@@ -601,6 +602,7 @@ html.gravity-active {
   color: var(--text-3);
   font-size: 12px;
   text-align: center;
+  text-wrap: balance;
   pointer-events: none;
   opacity: 0;
   transition: opacity 300ms ease;
