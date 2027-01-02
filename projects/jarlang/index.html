@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>JarLang: Syntax, Interpreter, and Native Compiler | Jarvizar</title>
-    <meta name="description" content="Try JarLang in the browser or run it locally. See how the interpreter runs a program and how the compiler turns it into x86-64 assembly." />
+    <meta name="description" content="A look at JarLang, a small programming language written in Python: sample code, how the interpreter and x86-64 compiler work, and how to run it." />
     <meta name="author" content="Jarvizar" />
     <meta name="robots" content="max-image-preview:large" />
     <link rel="canonical" href="https://jarvisar.com/projects/jarlang/" />
@@ -17,12 +17,12 @@
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Jarvizar" />
     <meta property="og:title" content="JarLang: Syntax, Interpreter, and Native Compiler" />
-    <meta property="og:description" content="Try JarLang in the browser or run it locally. See how the interpreter runs a program and how the compiler turns it into x86-64 assembly." />
+    <meta property="og:description" content="A look at JarLang, a small programming language written in Python: sample code, how the interpreter and x86-64 compiler work, and how to run it." />
     <meta property="og:url" content="https://jarvisar.com/projects/jarlang/" />
     <meta property="og:image" content="https://jarvisar.com/projects/jarlang/social.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="JarLang Playground with the code for hello.jlang on the left and its output on the right" />
+    <meta property="og:image:alt" content="JarLang Playground running the hello example, with code on the left and output on the right" />
     <meta name="twitter:card" content="summary_large_image" />
 
     <script type="application/ld+json">
@@ -34,7 +34,7 @@
             "@id": "https://jarvisar.com/projects/jarlang/",
             "url": "https://jarvisar.com/projects/jarlang/",
             "name": "JarLang: Syntax, Interpreter, and Native Compiler",
-            "description": "Try JarLang in the browser or run it locally. See how the interpreter runs a program and how the compiler turns it into x86-64 assembly.",
+            "description": "A look at JarLang, a small programming language written in Python: sample code, how the interpreter and x86-64 compiler work, and how to run it.",
             "inLanguage": "en",
             "isPartOf": {
               "@type": "WebSite",
@@ -52,7 +52,7 @@
               "url": "https://jarvisar.com/projects/jarlang/jarlang-playground.webp",
               "width": 1600,
               "height": 900,
-              "caption": "The hello.jlang example in the Playground."
+              "caption": "The JarLang Playground."
             },
             "mainEntity": {
               "@type": "WebApplication",
@@ -110,7 +110,7 @@
   <body>
     <header>
       <div class="brand">
-        <button class="brand-mark" type="button" aria-label="Press twice to unlock gravity">
+        <button class="brand-mark" type="button" aria-label="Site icon: press 2 times for a surprise">
           <img src="/favicon.svg" width="20" height="20" alt="" />
         </button>
         <a class="brand-name" href="/">Jarvizar</a>
@@ -151,28 +151,27 @@
         </div>
       </div>
       <figure class="shot hero">
-        <a href="jarlang-playground.webp"><img src="jarlang-playground.webp" srcset="jarlang-playground-640.webp 640w, jarlang-playground-1080.webp 1080w, jarlang-playground.webp 1600w" sizes="(max-width: 800px) calc(100vw - 32px), 712px" fetchpriority="high" width="1600" height="900" alt="JarLang Playground with the code for hello.jlang on the left and its output on the right" /></a>
-        <figcaption>The hello.jlang example in the Playground.</figcaption>
+        <a href="jarlang-playground.webp"><img src="jarlang-playground.webp" srcset="jarlang-playground-640.webp 640w, jarlang-playground-1080.webp 1080w, jarlang-playground.webp 1600w" sizes="(max-width: 800px) calc(100vw - 32px), 712px" fetchpriority="high" width="1600" height="900" alt="JarLang Playground running the hello example, with code on the left and output on the right" /></a>
+        <figcaption>The JarLang Playground.</figcaption>
       </figure>
 
       <h2>About</h2>
       <div class="prose">
-        <p>I wrote JarLang in Python to learn how programming languages work. Its interpreter runs programs directly. Its compiler translates them into x86-64 assembly.</p>
-        <p>Run a program in the Playground to see its output. The <b>AST</b>, <b>Tokens</b>, <b>x86-64</b>, and <b>Types</b> tabs show how the compiler processes the code.</p>
+        <p>I wrote JarLang in Python to learn how programming languages work. The same program can run in an interpreter or be compiled to x86-64 assembly, and both give the same output.</p>
+        <p>The Playground runs JarLang in the browser and shows each step from source code to assembly, which makes it useful for seeing how a compiler works.</p>
       </div>
 
       <h2>Syntax</h2>
       <div class="prose">
         <pre><code>f(x) = x^2 - 2x + 1
-print(f(3), &radic;16, 5!)
+print(f(3), 2x^2, &radic;16, 5!)
 
 fn fib(n) {
   if n &lt; 2 { return n }
   fib(n - 1) + fib(n - 2)
 }
 print([fib(n) for n in 0..10])</code></pre>
-        <p>In JarLang, <code>2x</code> means <code>2 * x</code>, and <code>5!</code> means five factorial. Comparisons can be chained, as in <code>0 &lt; x &lt;= 10</code>.</p>
-        <p>JarLang supports functions, loops, strings, lists, and dictionaries. It infers types and includes more than 100 built-in functions.</p>
+        <p>Math can be written much as it is on paper, with implicit multiplication, factorials, and chained comparisons such as <code>0 &lt; x &lt;= 10</code>. The language has functions, loops, strings, lists, dictionaries, and more than 100 built-in functions. Types are worked out automatically.</p>
       </div>
 
       <h2>How It Works</h2>
@@ -180,31 +179,31 @@ print([fib(n) for n in 0..10])</code></pre>
         <ol>
           <li>The <b>lexer</b> splits the source code into tokens.</li>
           <li>The <b>parser</b> arranges the tokens into a syntax tree.</li>
-          <li>The <b>semantic analyzer</b> checks for errors such as undefined variables before the program runs.</li>
-          <li>The <b>interpreter</b> evaluates the syntax tree. The <b>compiler</b> uses the same tree to infer types and generate assembly.</li>
+          <li>The <b>semantic analyzer</b> reports errors such as undefined variables before anything runs.</li>
+          <li>The <b>interpreter</b> runs the tree, or the <b>compiler</b> works out the type of every value and generates assembly.</li>
         </ol>
       </div>
 
       <div class="gallery wide two">
         <figure class="shot">
-          <a href="jarlang-syntax-tree.webp"><img src="jarlang-syntax-tree.webp" srcset="jarlang-syntax-tree-640.webp 640w, jarlang-syntax-tree.webp 1600w" sizes="(max-width: 600px) calc(100vw - 32px), 350px" loading="lazy" decoding="async" width="1600" height="900" alt="Abstract syntax tree for hello.jlang" /></a>
-          <figcaption>The syntax tree for hello.jlang.</figcaption>
+          <a href="jarlang-syntax-tree.webp"><img src="jarlang-syntax-tree.webp" srcset="jarlang-syntax-tree-640.webp 640w, jarlang-syntax-tree.webp 1600w" sizes="(max-width: 600px) calc(100vw - 32px), 350px" loading="lazy" decoding="async" width="1600" height="900" alt="Abstract syntax tree for the hello example" /></a>
+          <figcaption>The syntax tree.</figcaption>
         </figure>
         <figure class="shot">
-          <a href="jarlang-x86-64-assembly.webp"><img src="jarlang-x86-64-assembly.webp" srcset="jarlang-x86-64-assembly-640.webp 640w, jarlang-x86-64-assembly.webp 1600w" sizes="(max-width: 600px) calc(100vw - 32px), 350px" loading="lazy" decoding="async" width="1600" height="900" alt="x86-64 assembly for hello.jlang" /></a>
-          <figcaption>The same program in x86-64 assembly.</figcaption>
+          <a href="jarlang-x86-64-assembly.webp"><img src="jarlang-x86-64-assembly.webp" srcset="jarlang-x86-64-assembly-640.webp 640w, jarlang-x86-64-assembly.webp 1600w" sizes="(max-width: 600px) calc(100vw - 32px), 350px" loading="lazy" decoding="async" width="1600" height="900" alt="Generated x86-64 assembly for the hello example" /></a>
+          <figcaption>The generated assembly.</figcaption>
         </figure>
       </div>
 
-      <h2>Local Setup</h2>
+      <h2>Running It Locally</h2>
       <div class="prose">
-        <p>The command-line tools require Python 3.10 or later. To compile native programs, install GCC, Clang, or Zig as well. See the <a href="https://github.com/jarvisar/jarlang#readme">README</a> for setup instructions.</p>
+        <p>The command line version requires Python 3.10 or later. The native compiler also requires gcc, clang, or zig. Setup steps are in the <a href="https://github.com/jarvisar/jarlang#readme">README</a>.</p>
       </div>
 
       <h2>Details</h2>
       <dl class="info">
         <div><dt>Price</dt><dd>Free</dd></div>
-        <div><dt>Playground</dt><dd>Any modern browser</dd></div>
+        <div><dt>Playground</dt><dd>Any current browser</dd></div>
         <div><dt>Command line</dt><dd>Windows, macOS, and Linux</dd></div>
         <div><dt>Website</dt><dd><a href="https://jarlang.jarvisar.com/">jarlang.jarvisar.com</a></dd></div>
         <div><dt>Source</dt><dd><a href="https://github.com/jarvisar/jarlang">jarvisar/jarlang</a> on GitHub</dd></div>
@@ -217,7 +216,7 @@ print([fib(n) for n in 0..10])</code></pre>
             <img src="/icons/sorting.png" width="40" height="40" alt="" loading="lazy" />
             <span class="text">
               <span class="name">Sorting Algorithm Visualizer</span>
-              <span class="desc">Watch 24 algorithms sort bars by height.</span>
+              <span class="desc">24 sorting algorithms in real time.</span>
             </span>
           </a>
         </li>
@@ -226,7 +225,7 @@ print([fib(n) for n in 0..10])</code></pre>
             <img src="/icons/geometric.png" width="40" height="40" alt="" loading="lazy" />
             <span class="text">
               <span class="name">SVGeometric</span>
-              <span class="desc">Create line art for a pen plotter.</span>
+              <span class="desc">Generative line art for pen plotters.</span>
             </span>
           </a>
         </li>
@@ -235,7 +234,7 @@ print([fib(n) for n in 0..10])</code></pre>
             <img src="/icons/4dvr.png" width="40" height="40" alt="" loading="lazy" />
             <span class="text">
               <span class="name">4D VR</span>
-              <span class="desc">Explore 4D shapes and physics in VR or on a screen.</span>
+              <span class="desc">4D shapes, 4D physics, and non-Euclidean space.</span>
             </span>
           </a>
         </li>
